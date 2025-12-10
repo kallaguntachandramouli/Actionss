@@ -1,0 +1,81 @@
+
+1.Program using Keys Actions (SendKeys)
+
+package selenium;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LoginUsingSendKeys {
+    public static void main(String[] args) {
+        // Set up the webdriver
+        System.setProperty("webdriver.chrome.driver", "/path/to/chromedriver");
+        WebDriver driver = new ChromeDriver();
+
+        // Navigate to the website
+        driver.get("https://www.example.com/login");
+
+        try {
+            // Find the username and password fields
+            WebElement usernameField = driver.findElement(By.name("username"));
+            WebElement passwordField = driver.findElement(By.name("password"));
+            WebElement loginButton = driver.findElement(By.name("login"));
+
+            // Enter the username and password
+            usernameField.sendKeys("your_username");
+            passwordField.sendKeys("your_password");
+
+            // Click the login button
+            loginButton.click();
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}
+
+
+
+2.Using Keys Actions (Tab and Enter)
+
+package selenium;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LoginUsingKeysActions {
+    public static void main(String[] args) {
+        // Set up the webdriver
+        System.setProperty("webdriver.chrome.driver", "/path/to/chromedriver");
+        WebDriver driver = new ChromeDriver();
+
+        // Navigate to the website
+        driver.get("https://www.example.com/login");
+
+        try {
+            // Find the username field
+            WebElement usernameField = driver.findElement(By.name("username"));
+
+            // Enter the username
+            usernameField.sendKeys("your_username");
+
+            // Tab to the password field
+            usernameField.sendKeys(Keys.TAB);
+
+            // Enter the password
+            driver.switchTo().activeElement().sendKeys("your_password");
+
+            // Tab to the login button
+            driver.switchTo().activeElement().sendKeys(Keys.TAB);
+
+            // Press Enter to login
+            driver.switchTo().activeElement().sendKeys(Keys.ENTER);
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}
